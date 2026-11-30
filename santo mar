@@ -1,0 +1,4563 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Santo Mar — San Luis Potosí</title>
+
+<meta name="description" content="Descubre Santo Mar, una experiencia gastronómica inspirada en el océano. Proyecto académico.">
+<meta name="theme-color" content="#2348A5">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Santo Mar — El mar a nuestra manera">
+<meta property="og:description" content="Frescura, origen y sabor en San Luis Potosí.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200">
+
+<!-- FAVICON -->
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%232348A5'/%3E%3Ctext x='50' y='52' font-family='Georgia' font-size='36' text-anchor='middle' fill='%23FAF7F0'%3ESM%3C/text%3E%3Cpath d='M15 70 Q25 60 35 70 T55 70 T75 70 T85 70' stroke='%23E8D69A' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+
+<!-- TIPOGRAFÍAS -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+<!-- BOOTSTRAP -->
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+
+/* =====================================
+   01. IDENTIDAD VISUAL
+===================================== */
+
+:root {
+
+    --azul: #2348A5;
+    --crema: #FAF7F0;
+    --terracota: #BC6247;
+    --amarillo: #E8D69A;
+    --tinta: #192744;
+    --blanco: #FFFFFF;
+    --borde: #DAD7CE;
+
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+
+    margin: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font-family: "Manrope", sans-serif;
+    line-height: 1.8;
+    position: relative;
+
+}
+
+h1, h2, h3, h4 {
+
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 500;
+
+}
+
+h2 {
+
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.1;
+
+}
+
+p {
+    font-size: 15px;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+section {
+    padding: 100px 0;
+}
+
+::selection {
+
+    background: var(--azul);
+    color: var(--crema);
+
+}
+
+:focus-visible {
+
+    outline: 3px solid var(--terracota);
+    outline-offset: 5px;
+
+}
+
+.etiqueta-seccion {
+
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracota);
+    margin-bottom: 20px;
+
+}
+
+.texto-azul {
+    color: var(--azul);
+}
+
+.texto-editorial {
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+
+}
+
+.saltar {
+
+    position: fixed;
+    top: -100px;
+    left: 15px;
+    background: var(--azul);
+    color: white;
+    padding: 15px;
+    z-index: 9999;
+
+}
+
+.saltar:focus {
+    top: 10px;
+}
+
+
+/* =====================================
+   02. NAVEGACIÓN
+===================================== */
+
+.navbar {
+
+    background: rgba(250,247,240,.97);
+    border-bottom: 1px solid var(--borde);
+    backdrop-filter: blur(15px);
+    min-height: 85px;
+
+}
+
+.navbar-brand {
+
+    font-family: "Playfair Display", serif;
+    font-size: 31px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--azul) !important;
+
+}
+
+.navbar .nav-link {
+
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--tinta);
+    margin: 0 10px;
+
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+
+    color: var(--azul);
+    text-decoration: underline;
+    text-underline-offset: 7px;
+
+}
+
+.navbar-toggler {
+    border: none;
+}
+
+.marca-movil {
+
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+
+}
+
+.offcanvas {
+
+    background: var(--azul);
+    color: var(--crema);
+
+}
+
+.offcanvas .nav-link {
+
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    padding: 12px 0;
+    border-bottom: 1px solid #ffffff30;
+
+}
+
+.bolsa-nav {
+
+    background: transparent;
+    border: 1px solid var(--azul);
+    border-radius: 50px;
+    color: var(--azul);
+    padding: 8px 15px;
+    font-size: 14px;
+
+}
+
+
+/* =====================================
+   03. BOTONES
+===================================== */
+
+.btn-azul {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: var(--azul);
+    border: 1px solid var(--azul);
+    color: white;
+    padding: 14px 26px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .3s;
+
+}
+
+.btn-azul:hover {
+
+    background: var(--tinta);
+    border-color: var(--tinta);
+    color: white;
+    transform: translateY(-2px);
+
+}
+
+.btn-contorno {
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px 25px;
+    border: 1px solid var(--azul);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--azul);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .3s;
+
+}
+
+.btn-contorno:hover {
+
+    background: var(--azul);
+    color: white;
+
+}
+
+button:disabled {
+
+    opacity: .4;
+    cursor: not-allowed;
+
+}
+
+
+/* =====================================
+   04. PORTADA ASIMÉTRICA
+===================================== */
+
+.hero {
+
+    padding: 135px 0 65px;
+    overflow: hidden;
+
+}
+
+.hero-contenido {
+    padding: 40px 0;
+}
+
+.hero h1 {
+
+    font-size: clamp(65px, 8vw, 120px);
+    line-height: .98;
+    letter-spacing: -5px;
+    color: var(--azul);
+
+}
+
+.hero h1 em {
+
+    color: var(--terracota);
+    font-weight: 400;
+
+}
+
+.hero-descripcion {
+
+    max-width: 430px;
+    font-size: 17px;
+    margin: 30px 0;
+
+}
+
+.hero-foto {
+
+    position: relative;
+    padding: 0 25px 25px 0;
+
+}
+
+.hero-foto img {
+
+    width: 100%;
+    height: 640px;
+    object-fit: cover;
+    border-radius: 240px 240px 15px 15px;
+
+}
+
+.hero-foto::before {
+
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 85%;
+    height: 85%;
+    background: var(--amarillo);
+    border-radius: 200px 200px 15px 15px;
+    z-index: -1;
+
+}
+
+.sello {
+
+    position: absolute;
+    bottom: 65px;
+    left: -35px;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: var(--azul);
+    color: var(--crema);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(-12deg);
+    border: 5px solid var(--crema);
+    text-align: center;
+
+}
+
+.sello i {
+    font-size: 35px;
+}
+
+.sello span {
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 800;
+
+}
+
+.nota-academica {
+
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: .75;
+
+}
+
+
+/* =====================================
+   05. FRANJA ANIMADA
+===================================== */
+
+.franja {
+
+    background: var(--azul);
+    color: var(--crema);
+    padding: 20px 0;
+    overflow: hidden;
+
+}
+
+.franja-contenido {
+
+    display: flex;
+    width: max-content;
+    animation: desplazar 35s linear infinite;
+
+}
+
+.franja-grupo {
+
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    padding-right: 45px;
+    flex-shrink: 0;
+
+}
+
+.franja span {
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 28px;
+    white-space: nowrap;
+
+}
+
+.franja i {
+
+    color: var(--amarillo);
+    font-size: 20px;
+
+}
+
+.franja:hover .franja-contenido,
+.franja:focus-within .franja-contenido {
+
+    animation-play-state: paused;
+
+}
+
+@keyframes desplazar {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+
+}
+
+
+/* =====================================
+   06. PLATILLOS DESTACADOS
+===================================== */
+
+.destacados {
+    background: var(--crema);
+}
+
+.foto-destacada {
+
+    position: relative;
+    overflow: hidden;
+    border-radius: 180px 180px 12px 12px;
+
+}
+
+.foto-destacada img {
+
+    width: 100%;
+    height: 470px;
+    object-fit: cover;
+    transition: transform .6s;
+
+}
+
+.foto-destacada:hover img {
+    transform: scale(1.04);
+}
+
+.destacado-secundario {
+    margin-top: 90px;
+}
+
+.destacado-secundario img {
+    height: 370px;
+}
+
+.numero {
+
+    font-family: "Playfair Display", serif;
+    color: var(--terracota);
+    font-size: 14px;
+    font-style: italic;
+
+}
+
+.titulo-destacado {
+
+    font-size: 32px;
+    color: var(--azul);
+
+}
+
+
+/* =====================================
+   07. CARTA EDITORIAL
+===================================== */
+
+.carta {
+
+    background: #F0EDE4;
+
+}
+
+.categorias-menu {
+
+    position: sticky;
+    top: 110px;
+
+}
+
+.categorias-menu .nav-link {
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--borde);
+    border-radius: 0;
+    text-align: left;
+    color: var(--tinta);
+    font-family: "Playfair Display", serif;
+    font-size: 24px;
+    padding: 18px 5px;
+
+}
+
+.categorias-menu .nav-link.active {
+
+    background: transparent;
+    color: var(--azul);
+    border-bottom: 2px solid var(--azul);
+
+}
+
+.categorias-menu .nav-link i {
+    font-size: 15px;
+}
+
+.platillo {
+
+    display: grid;
+    grid-template-columns: 155px 1fr auto;
+    gap: 25px;
+    align-items: center;
+    border-bottom: 1px solid var(--borde);
+    padding: 25px 0;
+
+}
+
+.platillo img {
+
+    width: 155px;
+    height: 145px;
+    object-fit: cover;
+    border-radius: 15px;
+
+}
+
+.platillo h3 {
+
+    color: var(--azul);
+    font-size: 27px;
+    margin-bottom: 10px;
+
+}
+
+.platillo p {
+
+    font-size: 13px;
+    margin-bottom: 10px;
+
+}
+
+.tag {
+
+    display: inline-block;
+    background: var(--amarillo);
+    color: var(--tinta);
+    font-size: 10px;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-weight: 700;
+
+}
+
+.agregar {
+
+    width: 45px;
+    height: 45px;
+    border: 1px solid var(--azul);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--azul);
+    font-size: 20px;
+    transition: .3s;
+
+}
+
+.agregar:hover {
+
+    background: var(--azul);
+    color: white;
+
+}
+
+
+/* =====================================
+   08. CARRITO LATERAL
+===================================== */
+
+#carritoLateral {
+
+    background: var(--crema);
+    color: var(--tinta);
+    width: min(440px, 100vw);
+
+}
+
+.carrito-titulo {
+
+    font-family: "Playfair Display", serif;
+    font-size: 32px;
+    color: var(--azul);
+
+}
+
+.carrito-item {
+
+    padding: 20px 0;
+    border-bottom: 1px solid var(--borde);
+
+}
+
+.cantidad {
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+}
+
+.cantidad button {
+
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--azul);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--azul);
+
+}
+
+.carrito-flotante {
+
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 1000;
+    width: 60px;
+    height: 60px;
+    background: var(--azul);
+    color: white;
+    border: 2px solid var(--crema);
+    border-radius: 50%;
+    font-size: 23px;
+    box-shadow: 0 8px 25px #19274425;
+
+}
+
+.contador-flotante {
+
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--terracota);
+    color: white;
+    min-width: 24px;
+    height: 24px;
+    border-radius: 50px;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+
+}
+
+
+/* =====================================
+   09. HISTORIA
+===================================== */
+
+.historia {
+
+    background: var(--amarillo);
+
+}
+
+.historia-foto {
+
+    position: relative;
+    padding-bottom: 55px;
+
+}
+
+.historia-foto .principal {
+
+    width: 85%;
+    height: 530px;
+    object-fit: cover;
+    border-radius: 200px 200px 10px 10px;
+
+}
+
+.historia-foto .secundaria {
+
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 48%;
+    height: 250px;
+    object-fit: cover;
+    border: 8px solid var(--amarillo);
+    border-radius: 12px;
+
+}
+
+.historia h2 {
+    color: var(--azul);
+}
+
+.historia blockquote {
+
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-style: italic;
+    color: var(--azul);
+    border-left: 2px solid var(--terracota);
+    padding-left: 25px;
+    margin: 30px 0;
+
+}
+
+
+/* =====================================
+   10. GALERÍA MOSAICO
+===================================== */
+
+.mosaico {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 230px;
+    gap: 15px;
+
+}
+
+.mosaico button {
+
+    border: none;
+    background: transparent;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    position: relative;
+
+}
+
+.mosaico img {
+
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .5s;
+
+}
+
+.mosaico button:hover img {
+    transform: scale(1.06);
+}
+
+.mosaico button::after {
+
+    content: "+";
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--crema);
+    color: var(--azul);
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+
+}
+
+.mosaico .grande {
+
+    grid-column: span 2;
+    grid-row: span 2;
+
+}
+
+.mosaico .horizontal {
+    grid-column: span 2;
+}
+
+#imagenAmpliada {
+
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+
+}
+
+
+/* =====================================
+   11. EXPERIENCIA
+===================================== */
+
+.experiencia {
+
+    background: var(--azul);
+    color: var(--crema);
+
+}
+
+.experiencia .etiqueta-seccion {
+    color: var(--amarillo);
+}
+
+.experiencia-item {
+
+    border-top: 1px solid #ffffff55;
+    padding: 35px 10px;
+    height: 100%;
+
+}
+
+.experiencia-item i {
+
+    font-size: 45px;
+    color: var(--amarillo);
+
+}
+
+.experiencia-item h3 {
+
+    font-size: 35px;
+    margin: 20px 0;
+
+}
+
+
+/* =====================================
+   12. RESERVACIONES POR PASOS
+===================================== */
+
+.reservaciones {
+
+    background: var(--crema);
+
+}
+
+.reserva-panel {
+
+    background: white;
+    border: 1px solid var(--borde);
+    padding: 45px;
+    border-radius: 25px;
+
+}
+
+.progreso-pasos {
+
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 35px;
+    gap: 10px;
+
+}
+
+.indicador-paso {
+
+    flex: 1;
+    border-top: 4px solid var(--borde);
+    padding-top: 12px;
+    font-size: 11px;
+    font-weight: 800;
+    color: #646464;
+
+}
+
+.indicador-paso.activo {
+
+    color: var(--azul);
+    border-color: var(--azul);
+
+}
+
+.paso h3 {
+
+    font-size: 30px;
+    color: var(--azul);
+    margin-bottom: 25px;
+
+}
+
+.form-control,
+.form-select {
+
+    background: var(--crema);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 14px;
+    font-size: 14px;
+
+}
+
+.form-control:focus,
+.form-select:focus {
+
+    background: white;
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px #2348A520;
+
+}
+
+.form-label {
+
+    font-size: 12px;
+    font-weight: 700;
+
+}
+
+.resumen-reserva {
+
+    background: var(--crema);
+    padding: 20px;
+    border-radius: 15px;
+
+}
+
+.reserva-imagen {
+
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 180px 180px 12px 12px;
+
+}
+
+
+/* =====================================
+   13. UBICACIÓN
+===================================== */
+
+.ubicacion {
+
+    background: #F0EDE4;
+
+}
+
+.tarjeta-ubicacion {
+
+    background: var(--terracota);
+    color: white;
+    padding: 40px;
+    border-radius: 20px;
+    height: 100%;
+
+}
+
+.tarjeta-ubicacion h3 {
+    font-size: 35px;
+}
+
+.tarjeta-ubicacion a {
+    color: white;
+}
+
+.tarjeta-ubicacion .btn-contorno {
+
+    color: white;
+    border-color: white;
+
+}
+
+.tarjeta-ubicacion .btn-contorno:hover {
+
+    background: white;
+    color: var(--terracota);
+
+}
+
+.mapa {
+
+    width: 100%;
+    height: 450px;
+    border: none;
+    border-radius: 20px;
+
+}
+
+
+/* =====================================
+   14. PREGUNTAS FRECUENTES
+===================================== */
+
+.accordion-item {
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--borde);
+
+}
+
+.accordion-button {
+
+    background: transparent;
+    color: var(--azul);
+    padding: 25px 0;
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+
+}
+
+.accordion-button:not(.collapsed) {
+
+    background: transparent;
+    color: var(--azul);
+    box-shadow: none;
+
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+.accordion-body {
+
+    font-size: 14px;
+    padding-left: 0;
+
+}
+
+
+/* =====================================
+   15. FOOTER
+===================================== */
+
+footer {
+
+    background: var(--azul);
+    color: var(--crema);
+    padding: 75px 0 30px;
+
+}
+
+.footer-marca {
+
+    font-family: "Playfair Display", serif;
+    font-size: clamp(65px, 13vw, 180px);
+    line-height: 1;
+    letter-spacing: -6px;
+    text-align: center;
+    margin-bottom: 50px;
+
+}
+
+footer a {
+
+    text-decoration: none;
+    color: var(--crema);
+
+}
+
+footer a:hover {
+    color: var(--amarillo);
+}
+
+footer h3 {
+
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--amarillo);
+
+}
+
+.footer-enlaces {
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+}
+
+.footer-enlaces a {
+    font-size: 13px;
+}
+
+.red-social {
+
+    width: 45px;
+    height: 45px;
+    border: 1px solid #ffffff80;
+    border-radius: 50%;
+    display: inline-grid;
+    place-items: center;
+    font-size: 18px;
+    margin-right: 5px;
+
+}
+
+.footer-inferior {
+
+    border-top: 1px solid #ffffff40;
+    margin-top: 50px;
+    padding-top: 25px;
+    font-size: 11px;
+
+}
+
+
+/* =====================================
+   16. MODALES
+===================================== */
+
+.modal-content {
+
+    background: var(--crema);
+    color: var(--tinta);
+    border: none;
+    border-radius: 20px;
+
+}
+
+.modal-title {
+
+    font-family: "Playfair Display", serif;
+    color: var(--azul);
+
+}
+
+
+/* =====================================
+   17. ANIMACIONES
+===================================== */
+
+.js-activo .revelar {
+
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .8s, transform .8s;
+
+}
+
+.js-activo .revelar.visible {
+
+    opacity: 1;
+    transform: translateY(0);
+
+}
+
+.hero-contenido {
+
+    animation: entrada .9s ease both;
+
+}
+
+@keyframes entrada {
+
+    from {
+
+        opacity: 0;
+        transform: translateY(20px);
+
+    }
+
+    to {
+
+        opacity: 1;
+        transform: translateY(0);
+
+    }
+
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--crema);
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: var(--azul);
+    border-radius: 10px;
+
+}
+
+
+/* =====================================
+   18. RESPONSIVE
+===================================== */
+
+@media (max-width: 991px) {
+
+    section {
+        padding: 65px 0;
+    }
+
+    .hero {
+        padding-top: 100px;
+    }
+
+    .hero-foto img {
+        height: 480px;
+    }
+
+    .sello {
+
+        left: 0;
+        width: 110px;
+        height: 110px;
+
+    }
+
+    .categorias-menu {
+        position: static;
+    }
+
+    .destacado-secundario {
+        margin-top: 0;
+    }
+
+    .reserva-imagen {
+        height: 350px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .hero h1 {
+
+        font-size: 65px;
+        letter-spacing: -3px;
+
+    }
+
+    .hero-foto img {
+        height: 390px;
+    }
+
+    .hero-descripcion {
+        font-size: 15px;
+    }
+
+    .foto-destacada img {
+        height: 350px;
+    }
+
+    .platillo {
+
+        grid-template-columns: 85px 1fr 36px;
+        gap: 12px;
+
+    }
+
+    .platillo img {
+
+        width: 85px;
+        height: 100px;
+
+    }
+
+    .platillo h3 {
+        font-size: 21px;
+    }
+
+    .platillo p {
+        font-size: 11px;
+    }
+
+    .agregar {
+
+        width: 36px;
+        height: 36px;
+
+    }
+
+    .mosaico {
+
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 170px;
+
+    }
+
+    .mosaico .grande {
+        grid-row: span 1;
+    }
+
+    .historia-foto .principal {
+        height: 380px;
+    }
+
+    .historia-foto .secundaria {
+        height: 170px;
+    }
+
+    .reserva-panel {
+        padding: 25px;
+    }
+
+    .footer-marca {
+        letter-spacing: -3px;
+    }
+
+    .mapa {
+        height: 320px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *, *::before, *::after {
+
+        animation: none !important;
+        transition: none !important;
+
+    }
+
+    .js-activo .revelar {
+
+        opacity: 1;
+        transform: none;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body data-bs-spy="scroll"
+      data-bs-target="#navegacion"
+      data-bs-root-margin="0px 0px -40%"
+      tabindex="0">
+
+<a class="saltar" href="#contenido">
+    Saltar al contenido
+</a>
+
+<!-- =====================================
+     NAVEGACIÓN
+===================================== -->
+
+<nav id="navegacion"
+     class="navbar navbar-expand-lg fixed-top"
+     aria-label="Navegación principal">
+
+    <div class="container">
+
+        <div class="d-none d-lg-flex">
+
+            <a class="nav-link" href="#inicio">Inicio</a>
+
+            <a class="nav-link" href="#carta">Carta</a>
+
+            <a class="nav-link" href="#historia">Nosotros</a>
+
+        </div>
+
+        <a class="navbar-brand mx-lg-auto" href="#inicio">
+
+            santo mar<span style="color:#BC6247">.</span>
+
+        </a>
+
+        <div class="d-none d-lg-flex align-items-center gap-3">
+
+            <a class="nav-link" href="#galeria">Galería</a>
+
+            <button type="button"
+                    class="bolsa-nav"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#carritoLateral"
+                    aria-controls="carritoLateral"
+                    aria-label="Abrir selección de platillos">
+
+                <i class="bi bi-bag" aria-hidden="true"></i>
+
+                <span id="contadorNav">0</span>
+
+            </button>
+
+            <a class="btn-azul" href="#reservaciones">
+
+                Reservar
+
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+
+            </a>
+
+        </div>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#menuMovil"
+                aria-controls="menuMovil"
+                aria-label="Abrir navegación">
+
+            <i class="bi bi-list fs-2" aria-hidden="true"></i>
+
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- MENÚ MÓVIL -->
+
+<div class="offcanvas offcanvas-end"
+     id="menuMovil"
+     tabindex="-1"
+     aria-labelledby="tituloMenuMovil">
+
+    <div class="offcanvas-header">
+
+        <div class="marca-movil" id="tituloMenuMovil">
+
+            santo mar.
+
+        </div>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"
+                aria-label="Cerrar navegación">
+
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <nav aria-label="Navegación móvil">
+
+            <a class="nav-link" href="#inicio">Inicio</a>
+
+            <a class="nav-link" href="#destacados">Especialidades</a>
+
+            <a class="nav-link" href="#carta">Nuestra carta</a>
+
+            <a class="nav-link" href="#historia">Nosotros</a>
+
+            <a class="nav-link" href="#galeria">Galería</a>
+
+            <a class="nav-link" href="#reservaciones">Reservaciones</a>
+
+            <a class="nav-link" href="#ubicacion">Ubicación</a>
+
+        </nav>
+
+    </div>
+
+</div>
+
+<main id="contenido">
+
+<!-- =====================================
+     PORTADA
+===================================== -->
+
+<header class="hero" id="inicio">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6 hero-contenido">
+
+                <span class="etiqueta-seccion">
+
+                    Cocina de mar / San Luis Potosí
+
+                </span>
+
+                <h1>
+
+                    El mar,<br>
+
+                    a nuestra<br>
+
+                    <em>manera.</em>
+
+                </h1>
+
+                <p class="hero-descripcion">
+
+                    Una celebración de los sabores del océano,
+                    los ingredientes frescos y los momentos
+                    que merecen compartirse.
+
+                </p>
+
+                <div class="d-flex flex-wrap gap-3">
+
+                    <a href="#carta" class="btn-azul">
+
+                        Explorar la carta
+
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+
+                    </a>
+
+                    <a href="#reservaciones" class="btn-contorno">
+
+                        Reservar una mesa
+
+                    </a>
+
+                </div>
+
+                <p class="nota-academica mt-4">
+
+                    Proyecto académico · Sitio no oficial
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="hero-foto">
+
+                    <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=1200&auto=format&fit=crop"
+                         alt="Platillo de pescado con vegetales y presentación contemporánea"
+                         width="1000"
+                         height="1200"
+                         fetchpriority="high">
+
+                    <div class="sello" aria-hidden="true">
+
+                        <i class="bi bi-water"></i>
+
+                        <span>DEL MAR</span>
+
+                        <span>A TU MESA</span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =====================================
+     FRANJA ANIMADA
+===================================== -->
+
+<div class="franja" aria-hidden="true">
+
+    <div class="franja-contenido">
+
+        <div class="franja-grupo">
+
+            <span>Frescura</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Origen</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Mar</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Tradición</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Sabor</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>San Luis Potosí</span>
+            <i class="bi bi-asterisk"></i>
+
+        </div>
+
+        <div class="franja-grupo">
+
+            <span>Frescura</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Origen</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Mar</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Tradición</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>Sabor</span>
+            <i class="bi bi-asterisk"></i>
+
+            <span>San Luis Potosí</span>
+            <i class="bi bi-asterisk"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     DESTACADOS
+===================================== -->
+
+<section class="destacados" id="destacados">
+
+    <div class="container revelar">
+
+        <div class="row align-items-end mb-5">
+
+            <div class="col-lg-8">
+
+                <span class="etiqueta-seccion">
+
+                    01 / Inspiración gastronómica
+
+                </span>
+
+                <h2 class="texto-azul">
+
+                    El buen gusto<br>
+
+                    <em>viene del mar.</em>
+
+                </h2>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <p>
+
+                    Ingredientes frescos, preparaciones creativas
+                    y sabores que encuentran su equilibrio
+                    entre distintas culturas.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="row g-5">
+
+            <div class="col-md-5">
+
+                <div class="foto-destacada">
+
+                    <img src="https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=900&auto=format&fit=crop"
+                         alt="Selección ilustrativa de mariscos"
+                         width="900"
+                         height="1100"
+                         loading="lazy">
+
+                </div>
+
+                <div class="mt-4">
+
+                    <span class="numero">01 — Frescura</span>
+
+                    <h3 class="titulo-destacado">
+
+                        Sabores del océano
+
+                    </h3>
+
+                    <p>
+
+                        El producto marino como protagonista.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4 destacado-secundario">
+
+                <div class="foto-destacada">
+
+                    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900&auto=format&fit=crop"
+                         alt="Preparación gastronómica con vegetales frescos"
+                         width="900"
+                         height="1100"
+                         loading="lazy">
+
+                </div>
+
+                <div class="mt-4">
+
+                    <span class="numero">02 — Creatividad</span>
+
+                    <h3 class="titulo-destacado">
+
+                        Una nueva expresión
+
+                    </h3>
+
+                    <p>
+
+                        Texturas, colores y sabores en equilibrio.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-3 d-flex align-items-center">
+
+                <div>
+
+                    <i class="bi bi-water texto-azul"
+                       style="font-size:65px"
+                       aria-hidden="true"></i>
+
+                    <h3 class="texto-azul mt-4">
+
+                        Para quienes disfrutan descubrir.
+
+                    </h3>
+
+                    <p>
+
+                        Una propuesta inspirada en la cocina
+                        mexicana, peruana y oriental.
+
+                    </p>
+
+                    <a href="#carta" class="btn-contorno">
+
+                        Ver carta
+
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     CARTA GASTRONÓMICA
+===================================== -->
+
+<section class="carta" id="carta">
+
+    <div class="container revelar">
+
+        <div class="mb-5">
+
+            <span class="etiqueta-seccion">
+
+                02 / Nuestra carta
+
+            </span>
+
+            <h2 class="texto-azul">
+
+                ¿Qué se te <em>antoja?</em>
+
+            </h2>
+
+            <p class="mt-3">
+
+                Explora nuestra selección gastronómica.
+
+            </p>
+
+        </div>
+
+        <div class="row g-5">
+
+            <div class="col-lg-4">
+
+                <div class="categorias-menu">
+
+                    <div class="nav nav-pills flex-column"
+                         id="categorias"
+                         role="tablist"
+                         aria-label="Categorías de platillos"
+                         aria-orientation="vertical">
+
+                    </div>
+
+                    <p class="small mt-4">
+
+                        Selección ilustrativa para fines académicos.
+                        Consulta la carta oficial para conocer
+                        precios y disponibilidad.
+
+                    </p>
+
+                    <a href="https://www.santomar.com.mx/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-contorno">
+
+                        Sitio oficial
+
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="tab-content" id="contenidoCarta"></div>
+
+                <noscript>
+
+                    Activa JavaScript para explorar la carta interactiva.
+
+                </noscript>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     HISTORIA
+===================================== -->
+
+<section class="historia" id="historia">
+
+    <div class="container revelar">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="historia-foto">
+
+                    <img class="principal"
+                         src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1000&auto=format&fit=crop"
+                         alt="Interior de restaurante con iluminación natural"
+                         width="900"
+                         height="1100"
+                         loading="lazy">
+
+                    <img class="secundaria"
+                         src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&auto=format&fit=crop"
+                         alt="Terraza gastronómica ilustrativa"
+                         width="700"
+                         height="500"
+                         loading="lazy">
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <span class="etiqueta-seccion">
+
+                    03 / Nuestra esencia
+
+                </span>
+
+                <h2>
+
+                    El océano como<br>
+
+                    <em>inspiración.</em>
+
+                </h2>
+
+                <p class="mt-4">
+
+                    Santo Mar representa una propuesta gastronómica
+                    centrada en los productos del océano y en la
+                    combinación de diferentes influencias culinarias.
+
+                </p>
+
+                <p>
+
+                    La cocina mexicana, peruana y oriental se
+                    encuentran en una experiencia contemporánea
+                    que busca destacar la frescura de los ingredientes.
+
+                </p>
+
+                <blockquote>
+
+                    Porque compartir una buena mesa también
+                    es una forma de viajar.
+
+                </blockquote>
+
+                <a href="https://www.santomar.com.mx/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="btn-azul">
+
+                    Conocer Santo Mar
+
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     GALERÍA MOSAICO
+===================================== -->
+
+<section id="galeria">
+
+    <div class="container revelar">
+
+        <div class="row align-items-end mb-5">
+
+            <div class="col-lg-8">
+
+                <span class="etiqueta-seccion">
+
+                    04 / Diario visual
+
+                </span>
+
+                <h2 class="texto-azul">
+
+                    Postales de una<br>
+
+                    <em>buena mesa.</em>
+
+                </h2>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <p>
+
+                    Una colección visual inspirada en los sabores,
+                    ambientes y detalles de la gastronomía contemporánea.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="mosaico">
+
+            <button class="grande ampliar"
+                    type="button"
+                    aria-label="Ampliar fotografía del restaurante">
+
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&auto=format&fit=crop"
+                     alt="Restaurante con iluminación ambiental"
+                     width="1200"
+                     height="1000"
+                     loading="lazy">
+
+            </button>
+
+            <button class="ampliar"
+                    type="button"
+                    aria-label="Ampliar fotografía gastronómica">
+
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&auto=format&fit=crop"
+                     alt="Platillo de presentación gastronómica"
+                     width="800"
+                     height="800"
+                     loading="lazy">
+
+            </button>
+
+            <button class="ampliar"
+                    type="button"
+                    aria-label="Ampliar fotografía de la mesa">
+
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=800&auto=format&fit=crop"
+                     alt="Ingredientes frescos servidos en una mesa"
+                     width="800"
+                     height="800"
+                     loading="lazy">
+
+            </button>
+
+            <button class="horizontal ampliar"
+                    type="button"
+                    aria-label="Ampliar fotografía del ambiente">
+
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1200&auto=format&fit=crop"
+                     alt="Ambiente interior de restaurante"
+                     width="1200"
+                     height="600"
+                     loading="lazy">
+
+            </button>
+
+        </div>
+
+        <p class="small mt-3">
+
+            Fotografías ilustrativas. No necesariamente corresponden
+            a las instalaciones o platillos reales de Santo Mar.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     EXPERIENCIA
+===================================== -->
+
+<section class="experiencia">
+
+    <div class="container revelar">
+
+        <span class="etiqueta-seccion">
+
+            05 / Nuestra filosofía
+
+        </span>
+
+        <h2 class="mb-5">
+
+            Tres maneras de<br>
+
+            <em>sentir el mar.</em>
+
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <article class="experiencia-item">
+
+                    <i class="bi bi-water" aria-hidden="true"></i>
+
+                    <h3>Origen.</h3>
+
+                    <p>
+
+                        Los sabores del océano como punto de
+                        partida de nuestra inspiración.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="experiencia-item">
+
+                    <i class="bi bi-brightness-high"
+                       aria-hidden="true"></i>
+
+                    <h3>Frescura.</h3>
+
+                    <p>
+
+                        Ingredientes y preparaciones que buscan
+                        transmitir ligereza, equilibrio y carácter.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <article class="experiencia-item">
+
+                    <i class="bi bi-globe-americas"
+                       aria-hidden="true"></i>
+
+                    <h3>Encuentro.</h3>
+
+                    <p>
+
+                        Diferentes culturas gastronómicas
+                        reunidas alrededor de una misma mesa.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     RESERVACIONES POR PASOS
+===================================== -->
+
+<section class="reservaciones" id="reservaciones">
+
+    <div class="container revelar">
+
+        <div class="row g-5 align-items-center">
+
+            <div class="col-lg-5">
+
+                <span class="etiqueta-seccion">
+
+                    06 / Nos vemos en la mesa
+
+                </span>
+
+                <h2 class="texto-azul">
+
+                    Hagamos espacio<br>
+
+                    <em>para disfrutar.</em>
+
+                </h2>
+
+                <p class="mt-4">
+
+                    Planea tu próxima experiencia gastronómica
+                    mediante nuestro formulario interactivo.
+
+                </p>
+
+                <img class="reserva-imagen mt-4"
+                     src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000&auto=format&fit=crop"
+                     alt="Mesa de restaurante preparada para recibir comensales"
+                     width="900"
+                     height="1100"
+                     loading="lazy">
+
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="reserva-panel">
+
+                    <div class="progreso-pasos">
+
+                        <div class="indicador-paso activo"
+                             data-indicador="0"
+                             aria-current="step">
+
+                            01. Tu visita
+
+                        </div>
+
+                        <div class="indicador-paso"
+                             data-indicador="1">
+
+                            02. Tus datos
+
+                        </div>
+
+                        <div class="indicador-paso"
+                             data-indicador="2">
+
+                            03. Confirmar
+
+                        </div>
+
+                    </div>
+
+                    <form id="formReserva"
+                          novalidate
+                          autocomplete="off">
+
+                        <!-- PASO 1 -->
+
+                        <div class="paso" data-paso="0">
+
+                            <h3>Planea tu visita.</h3>
+
+                            <div class="row g-3">
+
+                                <div class="col-12">
+
+                                    <label for="personas"
+                                           class="form-label">
+
+                                        Número de personas
+
+                                    </label>
+
+                                    <select id="personas"
+                                            class="form-select"
+                                            required>
+
+                                        <option value="">Seleccionar</option>
+
+                                        <option value="1">1 persona</option>
+
+                                        <option value="2">2 personas</option>
+
+                                        <option value="3">3 personas</option>
+
+                                        <option value="4">4 personas</option>
+
+                                        <option value="5">5 personas</option>
+
+                                        <option value="6">6 personas</option>
+
+                                        <option value="7">7 personas</option>
+
+                                        <option value="8">8 personas</option>
+
+                                    </select>
+
+                                    <div class="invalid-feedback">
+
+                                        Selecciona el número de personas.
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="fecha"
+                                           class="form-label">
+
+                                        Fecha
+
+                                    </label>
+
+                                    <input type="date"
+                                           id="fecha"
+                                           class="form-control"
+                                           required>
+
+                                    <div class="invalid-feedback">
+
+                                        Selecciona una fecha válida.
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+                                    <label for="hora"
+                                           class="form-label">
+
+                                        Hora
+
+                                    </label>
+
+                                    <input type="time"
+                                           id="hora"
+                                           class="form-control"
+                                           required>
+
+                                    <div class="invalid-feedback">
+
+                                        Selecciona una fecha y hora futuras.
+
+                                    </div>
+
+                                </div>
+
+                                <div class="col-12">
+
+                                    <label for="ocasion"
+                                           class="form-label">
+
+                                        Ocasión
+
+                                    </label>
+
+                                    <select id="ocasion"
+                                            class="form-select">
+
+                                        <option>Comida casual</option>
+
+                                        <option>Cumpleaños</option>
+
+                                        <option>Comida familiar</option>
+
+                                        <option>Reunión de negocios</option>
+
+                                        <option>Celebración especial</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn-azul siguiente mt-4">
+
+                                Continuar
+
+                                <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+                            </button>
+
+                        </div>
+
+                        <!-- PASO 2 -->
+
+                        <div class="paso"
+                             data-paso="1"
+                             hidden>
+
+                            <h3>Cuéntanos de ti.</h3>
+
+                            <p class="small">
+
+                                Utiliza únicamente información ficticia.
+
+                            </p>
+
+                            <div class="mb-3">
+
+                                <label for="nombre"
+                                       class="form-label">
+
+                                    Nombre de ejemplo
+
+                                </label>
+
+                                <input type="text"
+                                       id="nombre"
+                                       class="form-control"
+                                       minlength="2"
+                                       maxlength="80"
+                                       placeholder="Nombre ficticio"
+                                       required>
+
+                                <div class="invalid-feedback">
+
+                                    Escribe un nombre válido.
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="correo"
+                                       class="form-label">
+
+                                    Correo de ejemplo
+
+                                </label>
+
+                                <input type="email"
+                                       id="correo"
+                                       class="form-control"
+                                       placeholder="ejemplo@example.com"
+                                       required>
+
+                                <div class="invalid-feedback">
+
+                                    Escribe un correo válido de ejemplo.
+
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3">
+
+                                <label for="comentarios"
+                                       class="form-label">
+
+                                    Comentarios
+
+                                </label>
+
+                                <textarea id="comentarios"
+                                          class="form-control"
+                                          maxlength="300"
+                                          rows="3"
+                                          placeholder="Comentarios ficticios"></textarea>
+
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                                <button type="button"
+                                        class="btn-contorno anterior">
+
+                                    Regresar
+
+                                </button>
+
+                                <button type="button"
+                                        class="btn-azul siguiente">
+
+                                    Continuar
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PASO 3 -->
+
+                        <div class="paso"
+                             data-paso="2"
+                             hidden>
+
+                            <h3>Todo listo.</h3>
+
+                            <div class="resumen-reserva"
+                                 id="resumenReserva">
+
+                            </div>
+
+                            <div class="form-check mt-4">
+
+                                <input type="checkbox"
+                                       id="aceptar"
+                                       class="form-check-input"
+                                       required>
+
+                                <label class="form-check-label small"
+                                       for="aceptar">
+
+                                    Entiendo que esta reservación
+                                    es una simulación académica.
+
+                                </label>
+
+                                <div class="invalid-feedback">
+
+                                    Debes aceptar las condiciones.
+
+                                </div>
+
+                            </div>
+
+                            <button type="button"
+                                    class="btn btn-link small p-0 mt-2"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#modalPrivacidad">
+
+                                Aviso de privacidad
+
+                            </button>
+
+                            <div class="d-flex flex-wrap gap-3 mt-4">
+
+                                <button type="button"
+                                        class="btn-contorno anterior">
+
+                                    Regresar
+
+                                </button>
+
+                                <button type="submit"
+                                        class="btn-azul">
+
+                                    Simular reservación
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                    <p class="nota-academica mt-4 mb-0">
+
+                        No se realizan reservaciones reales.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     UBICACIÓN
+===================================== -->
+
+<section class="ubicacion" id="ubicacion">
+
+    <div class="container revelar">
+
+        <span class="etiqueta-seccion">
+
+            07 / Encuéntranos
+
+        </span>
+
+        <h2 class="texto-azul mb-5">
+
+            El mar en<br>
+
+            <em>San Luis Potosí.</em>
+
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+
+                <div class="tarjeta-ubicacion">
+
+                    <i class="bi bi-geo-alt"
+                       style="font-size:40px"
+                       aria-hidden="true"></i>
+
+                    <h3 class="mt-3">
+
+                        Santo Mar SLP
+
+                    </h3>
+
+                    <p>
+
+                        Plaza Zona Uno<br>
+
+                        San Luis Potosí, México.
+
+                    </p>
+
+                    <hr>
+
+                    <p class="fw-bold">
+
+                        Información y horarios
+
+                    </p>
+
+                    <p>
+
+                        Consulta directamente los canales oficiales
+                        para confirmar la dirección, horarios y
+                        disponibilidad del restaurante.
+
+                    </p>
+
+                    <a href="https://www.google.com/maps/search/?api=1&query=Santo+Mar+San+Luis+Potosi"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-contorno">
+
+                        Cómo llegar
+
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+
+                    </a>
+
+                    <a href="https://www.santomar.com.mx/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="d-block small mt-4">
+
+                        Consultar contacto oficial
+
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <iframe class="mapa"
+                        title="Mapa de Santo Mar San Luis Potosí"
+                        src="https://maps.google.com/maps?q=Santo%20Mar%20San%20Luis%20Potosi&output=embed"
+                        width="900"
+                        height="450"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        allowfullscreen>
+
+                </iframe>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     PREGUNTAS FRECUENTES
+===================================== -->
+
+<section id="preguntas">
+
+    <div class="container revelar">
+
+        <div class="row g-5">
+
+            <div class="col-lg-4">
+
+                <span class="etiqueta-seccion">
+
+                    08 / Información
+
+                </span>
+
+                <h2 class="texto-azul">
+
+                    Antes de<br>
+
+                    <em>visitarnos.</em>
+
+                </h2>
+
+            </div>
+
+            <div class="col-lg-8">
+
+                <div class="accordion" id="faq"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- =====================================
+     CARRITO LATERAL
+===================================== -->
+
+<div class="offcanvas offcanvas-end"
+     id="carritoLateral"
+     tabindex="-1"
+     aria-labelledby="tituloCarrito">
+
+    <div class="offcanvas-header">
+
+        <div class="carrito-titulo" id="tituloCarrito">
+
+            Mi selección.
+
+        </div>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Cerrar selección">
+
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <p class="small">
+
+            Guarda los platillos que te gustaría probar.
+
+        </p>
+
+        <div id="listaCarrito"></div>
+
+        <div class="d-flex justify-content-between mt-4">
+
+            <strong>Total de platillos</strong>
+
+            <strong id="totalCarrito">0</strong>
+
+        </div>
+
+        <div class="d-grid gap-3 mt-4">
+
+            <button type="button"
+                    class="btn-azul"
+                    id="simularPedido">
+
+                Simular pedido
+
+            </button>
+
+            <button type="button"
+                    class="btn-contorno"
+                    id="vaciarCarrito">
+
+                Vaciar selección
+
+            </button>
+
+        </div>
+
+        <p class="small mt-4">
+
+            Función académica. No genera pedidos ni cobros reales.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div id="estadoCarrito"
+     class="visually-hidden"
+     role="status"
+     aria-live="polite">
+
+</div>
+
+<button type="button"
+        class="carrito-flotante"
+        data-bs-toggle="offcanvas"
+        data-bs-target="#carritoLateral"
+        aria-controls="carritoLateral"
+        aria-label="Abrir selección gastronómica">
+
+    <i class="bi bi-bag" aria-hidden="true"></i>
+
+    <span class="contador-flotante"
+          id="contadorFlotante">
+
+        0
+
+    </span>
+
+</button>
+
+<!-- =====================================
+     MODAL DE GALERÍA
+===================================== -->
+
+<div class="modal fade"
+     id="modalGaleria"
+     tabindex="-1"
+     aria-labelledby="tituloGaleria">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-4"
+                    id="tituloGaleria">
+
+                    Diario visual
+
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar fotografía">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <img id="imagenAmpliada"
+                     alt="Fotografía ampliada">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     MODAL DE CONFIRMACIÓN
+===================================== -->
+
+<div class="modal fade"
+     id="modalConfirmacion"
+     tabindex="-1"
+     aria-labelledby="tituloConfirmacion">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-3"
+                    id="tituloConfirmacion">
+
+                    Confirmación
+
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar confirmación">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <i class="bi bi-check-circle texto-azul"
+                   style="font-size:65px"
+                   aria-hidden="true"></i>
+
+                <div id="mensajeConfirmacion"
+                     class="mt-3">
+
+                </div>
+
+                <p class="small mt-4">
+
+                    Esta operación es una simulación académica.
+                    No se realizaron pedidos, reservaciones ni cobros.
+
+                </p>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn-azul"
+                        data-bs-dismiss="modal">
+
+                    Entendido
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     AVISO DE PRIVACIDAD
+===================================== -->
+
+<div class="modal fade"
+     id="modalPrivacidad"
+     tabindex="-1"
+     aria-labelledby="tituloPrivacidad">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2 class="modal-title fs-3"
+                    id="tituloPrivacidad">
+
+                    Aviso de privacidad
+
+                </h2>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Cerrar aviso">
+
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <p>
+
+                    Este sitio es un proyecto académico independiente
+                    y no representa oficialmente a Santo Mar Restaurante.
+
+                </p>
+
+                <p>
+
+                    Los formularios y pedidos funcionan como
+                    simulaciones dentro del navegador.
+
+                </p>
+
+                <p>
+
+                    No existe una base de datos para almacenar
+                    reservaciones, información personal o pagos.
+
+                </p>
+
+                <p>
+
+                    Se solicita utilizar exclusivamente datos ficticios.
+                    La selección gastronómica se elimina al recargar
+                    la página.
+
+                </p>
+
+                <p>
+
+                    Los servicios externos de alojamiento, mapas,
+                    fotografías y tipografías pueden procesar
+                    información técnica conforme a sus propias
+                    políticas de privacidad.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer id="contacto">
+
+    <div class="container">
+
+        <div class="footer-marca">
+
+            santo mar<span style="color:#E8D69A">.</span>
+
+        </div>
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+
+                <h2 style="font-size:36px">
+
+                    El mar siempre<br>
+
+                    <em>nos reúne.</em>
+
+                </h2>
+
+                <p class="mt-3">
+
+                    San Luis Potosí, México.
+
+                </p>
+
+                <a class="red-social"
+                   href="https://www.instagram.com/santomarmx/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Instagram de Santo Mar">
+
+                    <i class="bi bi-instagram" aria-hidden="true"></i>
+
+                </a>
+
+                <a class="red-social"
+                   href="https://www.santomar.com.mx/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Sitio oficial de Santo Mar">
+
+                    <i class="bi bi-globe" aria-hidden="true"></i>
+
+                </a>
+
+            </div>
+
+            <div class="col-6 col-lg-3">
+
+                <h3>Explorar</h3>
+
+                <div class="footer-enlaces mt-4">
+
+                    <a href="#inicio">Inicio</a>
+
+                    <a href="#carta">Nuestra carta</a>
+
+                    <a href="#historia">Nuestra esencia</a>
+
+                    <a href="#galeria">Galería</a>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-4">
+
+                <h3>Información</h3>
+
+                <div class="footer-enlaces mt-4">
+
+                    <a href="#reservaciones">Reservaciones</a>
+
+                    <a href="#ubicacion">Ubicación</a>
+
+                    <a href="#preguntas">Preguntas frecuentes</a>
+
+                    <a href="https://www.santomar.com.mx/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Sitio oficial
+
+                    </a>
+
+                    <button type="button"
+                            class="btn btn-link text-white text-start p-0"
+                            style="font-size:13px;text-decoration:none"
+                            data-bs-toggle="modal"
+                            data-bs-target="#modalPrivacidad">
+
+                        Aviso de privacidad
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-inferior">
+
+            <div class="row g-3">
+
+                <div class="col-md-8">
+
+                    Proyecto académico · Escuela Bancaria y Comercial
+
+                    <br>
+
+                    Programación y Diseño de Aplicaciones
+
+                    <br>
+
+                    Diseño no oficial · Fotografías ilustrativas
+
+                </div>
+
+                <div class="col-md-4 text-md-end">
+
+                    © <span id="anio"></span> Proyecto académico.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+"use strict";
+
+/* =====================================
+   01. BASE DE DATOS DEL MENÚ
+===================================== */
+
+const menu = {
+
+    entradas: {
+
+        titulo: "Entradas",
+
+        platillos: [
+
+            {
+
+                nombre: "Ostiones frescos",
+
+                descripcion: "Una selección inspirada en los sabores naturales del océano.",
+
+                foto: "",
+
+                etiqueta: "Cocina de mar"
+
+            },
+
+            {
+
+                nombre: "Carpaccio de atún",
+
+                descripcion: "Preparación de inspiración contemporánea con notas cítricas.",
+
+                foto: "",
+
+                etiqueta: "Selección marina"
+
+            },
+
+            {
+
+                nombre: "Ensalada de temporada",
+
+                descripcion: "Vegetales frescos y una combinación de sabores ligeros.",
+
+                foto: "1512621776951-a57141f2eefd",
+
+                etiqueta: "Vegetariano"
+
+            }
+
+        ]
+
+    },
+
+    aguachiles: {
+
+        titulo: "Aguachiles",
+
+        platillos: [
+
+            {
+
+                nombre: "Aguachile verde",
+
+                descripcion: "Inspirado en la tradición del Pacífico mexicano.",
+
+                foto: "",
+
+                etiqueta: "Picante"
+
+            },
+
+            {
+
+                nombre: "Aguachile tatemado",
+
+                descripcion: "Una propuesta con sabores intensos y carácter mexicano.",
+
+                foto: "",
+
+                etiqueta: "Sabor intenso"
+
+            },
+
+            {
+
+                nombre: "Aguachile tropical",
+
+                descripcion: "Una combinación de inspiración marina y notas frutales.",
+
+                foto: "",
+
+                etiqueta: "Fusión"
+
+            }
+
+        ]
+
+    },
+
+    tostadas: {
+
+        titulo: "Tostadas",
+
+        platillos: [
+
+            {
+
+                nombre: "Tostada de atún",
+
+                descripcion: "Atún y texturas crujientes en una preparación contemporánea.",
+
+                foto: "",
+
+                etiqueta: "Clásico"
+
+            },
+
+            {
+
+                nombre: "Tostada petrolera",
+
+                descripcion: "Inspiración mexicana con sabores característicos del mar.",
+
+                foto: "",
+
+                etiqueta: "Especialidad"
+
+            },
+
+            {
+
+                nombre: "Tostada de camarón",
+
+                descripcion: "Una interpretación de la cocina costera mexicana.",
+
+                foto: "",
+
+                etiqueta: "Cocina de mar"
+
+            }
+
+        ]
+
+    },
+
+    ceviches: {
+
+        titulo: "Ceviches",
+
+        platillos: [
+
+            {
+
+                nombre: "Ceviche Santo Mar",
+
+                descripcion: "Inspirado en los sabores de la gastronomía peruana.",
+
+                foto: "",
+
+                etiqueta: "Inspiración peruana"
+
+            },
+
+            {
+
+                nombre: "Ceviche tropical",
+
+                descripcion: "Una combinación de notas cítricas y sabores tropicales.",
+
+                foto: "",
+
+                etiqueta: "Fresco"
+
+            },
+
+            {
+
+                nombre: "Ceviche de pescado",
+
+                descripcion: "Una interpretación de las preparaciones tradicionales del océano.",
+
+                foto: "",
+
+                etiqueta: "Tradicional"
+
+            }
+
+        ]
+
+    },
+
+    fuertes: {
+
+        titulo: "Platos fuertes",
+
+        platillos: [
+
+            {
+
+                nombre: "Salmón a la parrilla",
+
+                descripcion: "Pescado con guarniciones de inspiración contemporánea.",
+
+                foto: "",
+
+                etiqueta: "A la parrilla"
+
+            },
+
+            {
+
+                nombre: "Camarones a la parrilla",
+
+                descripcion: "Una preparación inspirada en la cocina costera.",
+
+                foto: "",
+
+                etiqueta: "Especialidad marina"
+
+            },
+
+            {
+
+                nombre: "Pasta con mariscos",
+
+                descripcion: "Una combinación de sabores marinos e inspiración mediterránea.",
+
+                foto: "",
+
+                etiqueta: "Fusión"
+
+            }
+
+        ]
+
+    },
+
+    postres: {
+
+        titulo: "Postres",
+
+        platillos: [
+
+            {
+
+                nombre: "Cheesecake",
+
+                descripcion: "Un final cremoso para la experiencia gastronómica.",
+
+                foto: "1533134242443-d4fd215305ad",
+
+                etiqueta: "Dulce"
+
+            },
+
+            {
+
+                nombre: "Helado artesanal",
+
+                descripcion: "Una selección refrescante para terminar la comida.",
+
+                foto: "1563805042-7684c019e1cb",
+
+                etiqueta: "Refrescante"
+
+            },
+
+            {
+
+                nombre: "Mousse de chocolate",
+
+                descripcion: "Textura suave y notas intensas de chocolate.",
+
+                foto: "",
+
+                etiqueta: "Chocolate"
+
+            }
+
+        ]
+
+    },
+
+    bebidas: {
+
+        titulo: "Bebidas",
+
+        platillos: [
+
+            {
+
+                nombre: "Limonada natural",
+
+                descripcion: "Una bebida cítrica y refrescante.",
+
+                foto: "",
+
+                etiqueta: "Sin alcohol"
+
+            },
+
+            {
+
+                nombre: "Agua de temporada",
+
+                descripcion: "Una bebida inspirada en las frutas de temporada.",
+
+                foto: "",
+
+                etiqueta: "Sin alcohol"
+
+            },
+
+            {
+
+                nombre: "Café",
+
+                descripcion: "Una opción aromática para cerrar la experiencia.",
+
+                foto: "1509042239860-f550ce710b93",
+
+                etiqueta: "Bebida caliente"
+
+            }
+
+        ]
+
+    }
+
+};
+
+
+/* =====================================
+   02. FUNCIONES DE SEGURIDAD E IMÁGENES
+===================================== */
+
+function escapar(texto) {
+
+    return String(texto).replace(/[&<>"']/g, caracter => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+
+    })[caracter]);
+
+}
+
+function imagenEditorial(nombre) {
+
+    const svg = `
+
+        <svg xmlns="http://www.w3.org/2000/svg"
+             viewBox="0 0 500 400">
+
+            <rect width="500"
+                  height="400"
+                  fill="#E8D69A"/>
+
+            <circle cx="250"
+                    cy="165"
+                    r="105"
+                    fill="#FAF7F0"
+                    stroke="#2348A5"
+                    stroke-width="3"/>
+
+            <circle cx="250"
+                    cy="165"
+                    r="82"
+                    fill="none"
+                    stroke="#2348A5"
+                    stroke-width="1"/>
+
+            <path d="M185 165 Q205 145 225 165 T265 165 T305 165"
+                  fill="none"
+                  stroke="#2348A5"
+                  stroke-width="5"/>
+
+            <text x="250"
+                  y="225"
+                  font-size="22"
+                  font-family="Georgia"
+                  text-anchor="middle"
+                  fill="#2348A5">
+
+                santo mar.
+
+            </text>
+
+            <text x="250"
+                  y="320"
+                  font-size="20"
+                  font-family="Georgia"
+                  text-anchor="middle"
+                  fill="#192744">
+
+                ${escapar(nombre)}
+
+            </text>
+
+            <text x="250"
+                  y="350"
+                  font-size="11"
+                  font-family="Arial"
+                  text-anchor="middle"
+                  fill="#192744">
+
+                ILUSTRACIÓN EDITORIAL
+
+            </text>
+
+        </svg>
+
+    `;
+
+    return "data:image/svg+xml;charset=UTF-8," +
+           encodeURIComponent(svg);
+
+}
+
+function configurarImagenes() {
+
+    document.querySelectorAll("img[src]").forEach(imagen => {
+
+        function recuperar() {
+
+            imagen.removeEventListener("error", recuperar);
+
+            imagen.src = imagenEditorial(
+                imagen.alt || "Santo Mar"
+            );
+
+        }
+
+        imagen.addEventListener("error", recuperar);
+
+        if (imagen.complete && imagen.naturalWidth === 0) {
+
+            recuperar();
+
+        }
+
+    });
+
+}
+
+
+/* =====================================
+   03. GENERAR CARTA DINÁMICA
+===================================== */
+
+const categorias = document.getElementById("categorias");
+
+const contenidoCarta = document.getElementById("contenidoCarta");
+
+const todosPlatillos = new Map();
+
+Object.entries(menu).forEach(([id, categoria], indice) => {
+
+    categorias.insertAdjacentHTML("beforeend", `
+
+        <button type="button"
+                class="nav-link ${indice === 0 ? "active" : ""}"
+                id="tab-${id}"
+                data-bs-toggle="pill"
+                data-bs-target="#panel-${id}"
+                role="tab"
+                aria-controls="panel-${id}"
+                aria-selected="${indice === 0}">
+
+            ${categoria.titulo}
+
+            <i class="bi bi-arrow-right" aria-hidden="true"></i>
+
+        </button>
+
+    `);
+
+    const platillos = categoria.platillos.map((platillo, posicion) => {
+
+        const clave = `${id}-${posicion}`;
+
+        todosPlatillos.set(clave, platillo);
+
+        const imagen = platillo.foto
+
+            ? `https://images.unsplash.com/photo-${platillo.foto}?w=500&h=400&auto=format&fit=crop`
+
+            : imagenEditorial(platillo.nombre);
+
+        return `
+
+            <article class="platillo">
+
+                <img src="${escapar(imagen)}"
+                     alt="${escapar(platillo.nombre)}"
+                     width="500"
+                     height="400"
+                     loading="lazy"
+                     decoding="async">
+
+                <div>
+
+                    <h3>${escapar(platillo.nombre)}</h3>
+
+                    <p>${escapar(platillo.descripcion)}</p>
+
+                    <span class="tag">
+
+                        ${escapar(platillo.etiqueta)}
+
+                    </span>
+
+                </div>
+
+                <button type="button"
+                        class="agregar"
+                        data-clave="${clave}"
+                        aria-label="Agregar ${escapar(platillo.nombre)}">
+
+                    <i class="bi bi-plus" aria-hidden="true"></i>
+
+                </button>
+
+            </article>
+
+        `;
+
+    }).join("");
+
+    contenidoCarta.insertAdjacentHTML("beforeend", `
+
+        <div class="tab-pane fade ${indice === 0 ? "show active" : ""}"
+             id="panel-${id}"
+             role="tabpanel"
+             aria-labelledby="tab-${id}"
+             tabindex="0">
+
+            <h3 class="texto-azul mb-3"
+                style="font-size:35px">
+
+                ${categoria.titulo}
+
+            </h3>
+
+            ${platillos}
+
+        </div>
+
+    `);
+
+});
+
+configurarImagenes();
+
+
+/* =====================================
+   04. CARRITO INTERACTIVO
+===================================== */
+
+const carrito = new Map();
+
+const listaCarrito = document.getElementById("listaCarrito");
+
+function actualizarCarrito(mensaje = "", foco = null) {
+
+    let total = 0;
+
+    carrito.forEach(cantidad => {
+
+        total += cantidad;
+
+    });
+
+    document.getElementById("contadorNav").textContent = total;
+
+    document.getElementById("contadorFlotante").textContent = total;
+
+    document.getElementById("totalCarrito").textContent = total;
+
+    listaCarrito.replaceChildren();
+
+    document.getElementById("vaciarCarrito").disabled =
+        carrito.size === 0;
+
+    document.getElementById("simularPedido").disabled =
+        carrito.size === 0;
+
+    if (carrito.size === 0) {
+
+        listaCarrito.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i class="bi bi-bag texto-azul"
+                   style="font-size:55px"
+                   aria-hidden="true"></i>
+
+                <h3 class="mt-3">
+
+                    Aún no has elegido.
+
+                </h3>
+
+                <p class="small">
+
+                    Explora nuestra carta y agrega tus favoritos.
+
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        carrito.forEach((cantidad, clave) => {
+
+            const platillo = todosPlatillos.get(clave);
+
+            listaCarrito.insertAdjacentHTML("beforeend", `
+
+                <div class="carrito-item">
+
+                    <h3 class="fs-5 texto-azul">
+
+                        ${escapar(platillo.nombre)}
+
+                    </h3>
+
+                    <div class="cantidad mt-3">
+
+                        <button type="button"
+                                data-accion="restar"
+                                data-clave="${clave}"
+                                aria-label="Quitar una unidad de ${escapar(platillo.nombre)}">
+
+                            −
+
+                        </button>
+
+                        <span>${cantidad}</span>
+
+                        <button type="button"
+                                data-accion="sumar"
+                                data-clave="${clave}"
+                                aria-label="Agregar una unidad de ${escapar(platillo.nombre)}">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `);
+
+        });
+
+    }
+
+    if (mensaje) {
+
+        document.getElementById("estadoCarrito").textContent =
+            `${mensaje}. Total: ${total} platillos.`;
+
+    }
+
+    if (foco) {
+
+        const boton = listaCarrito.querySelector(
+
+            `[data-clave="${foco.clave}"][data-accion="${foco.accion}"]`
+
+        );
+
+        if (boton) {
+
+            boton.focus();
+
+        } else {
+
+            document.querySelector("#carritoLateral .btn-close").focus();
+
+        }
+
+    }
+
+}
+
+contenidoCarta.addEventListener("click", evento => {
+
+    const boton = evento.target.closest(".agregar");
+
+    if (!boton) return;
+
+    const clave = boton.dataset.clave;
+
+    const cantidad = carrito.get(clave) || 0;
+
+    if (cantidad >= 99) return;
+
+    carrito.set(clave, cantidad + 1);
+
+    actualizarCarrito(
+
+        `${todosPlatillos.get(clave).nombre} agregado`
+
+    );
+
+    const icono = boton.querySelector("i");
+
+    icono.className = "bi bi-check";
+
+    setTimeout(() => {
+
+        icono.className = "bi bi-plus";
+
+    }, 700);
+
+});
+
+listaCarrito.addEventListener("click", evento => {
+
+    const boton = evento.target.closest("[data-accion]");
+
+    if (!boton) return;
+
+    const clave = boton.dataset.clave;
+
+    const accion = boton.dataset.accion;
+
+    const cantidad = carrito.get(clave) || 0;
+
+    if (accion === "sumar" && cantidad < 99) {
+
+        carrito.set(clave, cantidad + 1);
+
+    }
+
+    if (accion === "restar") {
+
+        if (cantidad <= 1) {
+
+            carrito.delete(clave);
+
+        } else {
+
+            carrito.set(clave, cantidad - 1);
+
+        }
+
+    }
+
+    actualizarCarrito(
+
+        "Selección actualizada",
+
+        { clave, accion }
+
+    );
+
+});
+
+document.getElementById("vaciarCarrito")
+    .addEventListener("click", () => {
+
+        carrito.clear();
+
+        actualizarCarrito("Selección eliminada");
+
+        document.querySelector("#carritoLateral .btn-close").focus();
+
+    });
+
+actualizarCarrito();
+
+
+/* =====================================
+   05. CONFIRMACIÓN DE PEDIDO
+===================================== */
+
+const modalConfirmacion = bootstrap.Modal.getOrCreateInstance(
+
+    document.getElementById("modalConfirmacion")
+
+);
+
+document.getElementById("simularPedido")
+    .addEventListener("click", () => {
+
+        if (!carrito.size) return;
+
+        const lateral = document.getElementById("carritoLateral");
+
+        const instancia = bootstrap.Offcanvas.getOrCreateInstance(lateral);
+
+        document.getElementById("tituloConfirmacion").textContent =
+            "Tu selección gastronómica";
+
+        const mensaje = document.getElementById("mensajeConfirmacion");
+
+        mensaje.replaceChildren();
+
+        carrito.forEach((cantidad, clave) => {
+
+            const linea = document.createElement("p");
+
+            linea.textContent =
+
+                `${cantidad} × ${todosPlatillos.get(clave).nombre}`;
+
+            mensaje.append(linea);
+
+        });
+
+        if (lateral.classList.contains("show")) {
+
+            lateral.addEventListener("hidden.bs.offcanvas", () => {
+
+                modalConfirmacion.show();
+
+            }, { once: true });
+
+            instancia.hide();
+
+        } else {
+
+            modalConfirmacion.show();
+
+        }
+
+    });
+
+
+/* =====================================
+   06. GALERÍA AMPLIABLE
+===================================== */
+
+const modalGaleria = bootstrap.Modal.getOrCreateInstance(
+
+    document.getElementById("modalGaleria")
+
+);
+
+document.querySelectorAll(".ampliar").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        const imagen = boton.querySelector("img");
+
+        const ampliada = document.getElementById("imagenAmpliada");
+
+        ampliada.src = imagen.currentSrc || imagen.src;
+
+        ampliada.alt = imagen.alt;
+
+        modalGaleria.show();
+
+    });
+
+});
+
+
+/* =====================================
+   07. FORMULARIO POR PASOS
+===================================== */
+
+const formulario = document.getElementById("formReserva");
+
+const pasos = document.querySelectorAll(".paso");
+
+const indicadores = document.querySelectorAll(".indicador-paso");
+
+const fecha = document.getElementById("fecha");
+
+const hora = document.getElementById("hora");
+
+const nombre = document.getElementById("nombre");
+
+let pasoActual = 0;
+
+function fechaMinima() {
+
+    const hoy = new Date();
+
+    fecha.min =
+
+        hoy.getFullYear() + "-" +
+
+        String(hoy.getMonth() + 1).padStart(2, "0") + "-" +
+
+        String(hoy.getDate()).padStart(2, "0");
+
+}
+
+fechaMinima();
+
+function validarFechaHora() {
+
+    fechaMinima();
+
+    hora.setCustomValidity("");
+
+    if (fecha.value && hora.value) {
+
+        const seleccion = new Date(
+
+            `${fecha.value}T${hora.value}`
+
+        );
+
+        if (seleccion <= new Date()) {
+
+            hora.setCustomValidity(
+
+                "Selecciona una fecha y hora futuras."
+
+            );
+
+        }
+
+    }
+
+}
+
+fecha.addEventListener("change", validarFechaHora);
+
+hora.addEventListener("change", validarFechaHora);
+
+nombre.addEventListener("input", () => {
+
+    nombre.setCustomValidity("");
+
+});
+
+function mostrarPaso(indice, moverFoco = true) {
+
+    pasoActual = indice;
+
+    pasos.forEach((paso, posicion) => {
+
+        paso.hidden = posicion !== indice;
+
+    });
+
+    indicadores.forEach((indicador, posicion) => {
+
+        indicador.classList.toggle("activo", posicion <= indice);
+
+        if (posicion === indice) {
+
+            indicador.setAttribute("aria-current", "step");
+
+        } else {
+
+            indicador.removeAttribute("aria-current");
+
+        }
+
+    });
+
+    if (indice === 2) {
+
+        generarResumen();
+
+    }
+
+    if (moverFoco) {
+
+        const titulo = pasos[indice].querySelector("h3");
+
+        titulo.setAttribute("tabindex", "-1");
+
+        titulo.focus();
+
+    }
+
+}
+
+function validarPaso(indice) {
+
+    validarFechaHora();
+
+    if (indice === 1) {
+
+        nombre.setCustomValidity(
+
+            nombre.value.trim().length < 2
+
+                ? "Escribe un nombre válido."
+
+                : ""
+
+        );
+
+    }
+
+    const paso = pasos[indice];
+
+    paso.classList.add("was-validated");
+
+    const campos = paso.querySelectorAll("input, select, textarea");
+
+    let primerInvalido = null;
+
+    campos.forEach(campo => {
+
+        const valido = campo.checkValidity();
+
+        campo.setAttribute("aria-invalid", String(!valido));
+
+        if (!valido && !primerInvalido) {
+
+            primerInvalido = campo;
+
+        }
+
+    });
+
+    if (primerInvalido) {
+
+        primerInvalido.focus();
+
+        return false;
+
+    }
+
+    return true;
+
+}
+
+function generarResumen() {
+
+    const fechaFormateada = new Date(
+
+        fecha.value + "T12:00:00"
+
+    ).toLocaleDateString("es-MX", {
+
+        day: "numeric",
+
+        month: "long",
+
+        year: "numeric"
+
+    });
+
+    document.getElementById("resumenReserva").innerHTML = `
+
+        <p><strong>Nombre:</strong>
+
+            ${escapar(nombre.value.trim())}
+
+        </p>
+
+        <p><strong>Personas:</strong>
+
+            ${escapar(document.getElementById("personas").value)}
+
+        </p>
+
+        <p><strong>Fecha:</strong>
+
+            ${escapar(fechaFormateada)}
+
+        </p>
+
+        <p><strong>Hora:</strong>
+
+            ${escapar(hora.value)}
+
+        </p>
+
+        <p class="mb-0"><strong>Ocasión:</strong>
+
+            ${escapar(document.getElementById("ocasion").value)}
+
+        </p>
+
+    `;
+
+}
+
+document.querySelectorAll(".siguiente").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        if (!validarPaso(pasoActual)) return;
+
+        mostrarPaso(pasoActual + 1);
+
+    });
+
+});
+
+document.querySelectorAll(".anterior").forEach(boton => {
+
+    boton.addEventListener("click", () => {
+
+        mostrarPaso(pasoActual - 1);
+
+    });
+
+});
+
+formulario.addEventListener("input", evento => {
+
+    if (evento.target.validity) {
+
+        evento.target.setAttribute(
+
+            "aria-invalid",
+
+            String(!evento.target.validity.valid)
+
+        );
+
+    }
+
+});
+
+formulario.addEventListener("submit", evento => {
+
+    evento.preventDefault();
+
+    if (pasoActual !== 2) {
+
+        if (validarPaso(pasoActual)) {
+
+            mostrarPaso(pasoActual + 1);
+
+        }
+
+        return;
+
+    }
+
+    for (let indice = 0; indice < pasos.length; indice++) {
+
+        mostrarPaso(indice, false);
+
+        if (!validarPaso(indice)) {
+
+            return;
+
+        }
+
+    }
+
+    document.getElementById("tituloConfirmacion").textContent =
+
+        "Reservación simulada";
+
+    document.getElementById("mensajeConfirmacion").textContent =
+
+        `Gracias, ${nombre.value.trim()}. Tu reservación de demostración ha sido completada.`;
+
+    modalConfirmacion.show();
+
+    formulario.reset();
+
+    pasos.forEach(paso => {
+
+        paso.classList.remove("was-validated");
+
+    });
+
+    formulario.querySelectorAll("[aria-invalid]").forEach(campo => {
+
+        campo.removeAttribute("aria-invalid");
+
+    });
+
+    nombre.setCustomValidity("");
+
+    hora.setCustomValidity("");
+
+    mostrarPaso(0, false);
+
+});
+
+
+/* =====================================
+   08. PREGUNTAS FRECUENTES
+===================================== */
+
+const preguntas = [
+
+    {
+
+        pregunta: "¿Qué tipo de gastronomía ofrece Santo Mar?",
+
+        respuesta: "Una propuesta de cocina de mar con influencias mexicanas, peruanas y orientales."
+
+    },
+
+    {
+
+        pregunta: "¿Dónde se encuentra Santo Mar en San Luis Potosí?",
+
+        respuesta: "La ubicación de referencia es Plaza Zona Uno. Consulta el sitio oficial para confirmar los datos actuales."
+
+    },
+
+    {
+
+        pregunta: "¿Puedo realizar una reservación real?",
+
+        respuesta: "No desde esta página. El formulario es una demostración académica y no está conectado al restaurante."
+
+    },
+
+    {
+
+        pregunta: "¿Los platillos y precios son oficiales?",
+
+        respuesta: "La selección es ilustrativa. Los precios, ingredientes y disponibilidad deben consultarse en la carta oficial."
+
+    },
+
+    {
+
+        pregunta: "¿Cómo funciona la selección gastronómica?",
+
+        respuesta: "Puedes agregar platillos, modificar sus cantidades y simular un pedido sin realizar ningún pago."
+
+    },
+
+    {
+
+        pregunta: "¿Se almacena mi información personal?",
+
+        respuesta: "El formulario no envía información a una base de datos. Se recomienda utilizar exclusivamente datos ficticios."
+
+    }
+
+];
+
+const faq = document.getElementById("faq");
+
+preguntas.forEach((elemento, indice) => {
+
+    faq.insertAdjacentHTML("beforeend", `
+
+        <div class="accordion-item">
+
+            <h3 class="accordion-header"
+                id="pregunta-${indice}">
+
+                <button type="button"
+                        class="accordion-button ${indice === 0 ? "" : "collapsed"}"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#respuesta-${indice}"
+                        aria-expanded="${indice === 0}"
+                        aria-controls="respuesta-${indice}">
+
+                    ${escapar(elemento.pregunta)}
+
+                </button>
+
+            </h3>
+
+            <div id="respuesta-${indice}"
+                 class="accordion-collapse collapse ${indice === 0 ? "show" : ""}"
+                 aria-labelledby="pregunta-${indice}"
+                 data-bs-parent="#faq">
+
+                <div class="accordion-body">
+
+                    ${escapar(elemento.respuesta)}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `);
+
+});
+
+
+/* =====================================
+   09. ANIMACIONES AL HACER SCROLL
+===================================== */
+
+const movimientoReducido = window.matchMedia(
+
+    "(prefers-reduced-motion: reduce)"
+
+);
+
+if ("IntersectionObserver" in window &&
+    !movimientoReducido.matches) {
+
+    document.body.classList.add("js-activo");
+
+    const observador = new IntersectionObserver(entradas => {
+
+        entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+
+                entrada.target.classList.add("visible");
+
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    }, {
+
+        threshold: 0.05
+
+    });
+
+    document.querySelectorAll(".revelar").forEach(elemento => {
+
+        observador.observe(elemento);
+
+    });
+
+}
+
+
+/* =====================================
+   10. CERRAR MENÚ MÓVIL
+===================================== */
+
+document.querySelectorAll("#menuMovil a").forEach(enlace => {
+
+    enlace.addEventListener("click", () => {
+
+        bootstrap.Offcanvas.getInstance(
+
+            document.getElementById("menuMovil")
+
+        )?.hide();
+
+    });
+
+});
+
+
+/* =====================================
+   11. SCROLLSPY
+===================================== */
+
+const scrollSpy = bootstrap.ScrollSpy.getOrCreateInstance(
+
+    document.body,
+
+    {
+
+        target: "#navegacion",
+
+        rootMargin: "0px 0px -40%"
+
+    }
+
+);
+
+window.addEventListener("load", () => {
+
+    scrollSpy.refresh();
+
+});
+
+document.querySelectorAll('[data-bs-toggle="pill"]')
+    .forEach(boton => {
+
+        boton.addEventListener("shown.bs.tab", () => {
+
+            scrollSpy.refresh();
+
+        });
+
+    });
+
+
+/* =====================================
+   12. AÑO AUTOMÁTICO
+===================================== */
+
+document.getElementById("anio").textContent =
+
+    new Date().getFullYear();
+
+</script>
+
+</body>
+
+</html>
